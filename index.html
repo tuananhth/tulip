@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behind the Christmas Door | Gửi bạn một lời chúc</title>
+  <link rel="preload" as="image" href="ui/santa.png" />
+  <link rel="preload" as="image" href="ui/door.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="ambientCanvas"></canvas>
+
+  <div class="top-controls">
+    <button id="soundBtn" class="control-pill">Âm thanh: tắt</button>
+    <button id="skipBtn" class="control-pill">Bỏ qua</button>
+  </div>
+
+  <section id="doorStage" class="door-stage">
+    <img src="ui/market-blur.webp" alt="" class="stage-bg-blur" aria-hidden="true" />
+
+    <div class="door-poster" id="doorPoster">
+      <img src="ui/market-blur.webp" alt="" class="poster-bg-blur" id="posterBlur" aria-hidden="true" />
+      <img src="ui/market.webp" alt="Christmas Market" class="poster-bg-img" id="posterImg" />
+      <div class="poster-vignette"></div>
+
+      <canvas id="trailCanvas" class="trail-canvas"></canvas>
+
+      <div class="poster-content">
+        <header class="poster-header" id="posterHeader">
+          <p class="poster-eyebrow">CHRISTMAS 2026 PRESENTS</p>
+          <h1 class="poster-title">Behind the<br />Christmas Door</h1>
+        </header>
+
+        <footer class="poster-footer" id="posterFooter">
+          <p class="poster-hint">Có một điều bất ngờ đang đợi bạn...</p>
+          <button id="openDoorBtn" class="open-btn">
+            Chạm để mở <span class="sparkle">✦</span>
+          </button>
+        </footer>
+      </div>
+
+      <div class="door-frame-wrap" id="doorTrigger" role="button" tabindex="0" aria-label="Chạm để mở cửa Giáng Sinh" title="Chạm để mở cửa">
+        <div class="door-arch">
+          <div class="door-glow-inside"></div>
+          <svg class="door-corridor" viewBox="0 0 100 190" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="corLight" cx="50%" cy="54%" r="62%">
+                <stop offset="0" stop-color="#fffef4" />
+                <stop offset=".28" stop-color="#fff1c4" />
+                <stop offset=".65" stop-color="#e9c889" />
+                <stop offset="1" stop-color="#a98752" />
+              </radialGradient>
+            </defs>
+            <rect width="100" height="190" fill="url(#corLight)" />
+            <g fill="none" stroke="#fff6dc" stroke-opacity=".55" stroke-width=".7">
+              <path d="M9 168V48C9 -3 91 -3 91 48V168" />
+              <path d="M18 156V54C18 13 82 13 82 54V156" />
+              <path d="M26 144V60C26 28 74 28 74 60V144" />
+              <path d="M33 134V67C33 43 67 43 67 67V134" />
+            </g>
+            <path d="M0 190L37 128H63L100 190Z" fill="#c9a66a" opacity=".35" />
+            <g stroke="#fffbe6" stroke-opacity=".5" stroke-width=".8">
+              <path d="M50 112L2 190M50 112L20 190M50 112L38 190M50 112L62 190M50 112L80 190M50 112L98 190" />
+            </g>
+          </svg>
+          <div class="door-leaf" id="doorLeaf">
+            <img src="ui/door.webp" alt="Christmas Door" class="door-leaf-img" />
+          </div>
+        </div>
+      </div>
+
+      <canvas id="cloudCanvas" class="cloud-canvas" aria-hidden="true"></canvas>
+
+      <div id="santaActor" class="santa-actor hidden" aria-hidden="true">
+        <div class="santa-sprite-wrap">
+          <img src="ui/santa.png" alt="Ông già Noel cưỡi xe tuần lộc" class="santa-img" draggable="false" />
+          <span class="santa-nose-glow"></span>
+          <span class="santa-magic-aura"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="letterStage" class="letter-stage hidden">
+    <div class="letter-shell">
+      <header class="letter-top-decor">
+        <svg class="pine pine-left" viewBox="0 0 160 120" aria-hidden="true"></svg>
+
+        <div class="top-brand">
+          <svg class="gold-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z"/>
+            <path d="M6 6L13 11L18 18L11 13Z M18 6L13 13L6 18L11 11Z"/>
+          </svg>
+          <p class="brand-text">CHRISTMAS CORRESPONDENCE</p>
+        </div>
+
+        <svg class="pine pine-right" viewBox="0 0 160 120" aria-hidden="true"></svg>
+      </header>
+
+      <article class="parchment-letter">
+        <div class="letter-crest">
+          <div class="crest-icon">❦</div>
+          <div class="crest-label">MERRY CHRISTMAS</div>
+        </div>
+
+        <p class="letter-date">25 tháng 12, 2026</p>
+
+        <h2 class="letter-greeting">Gửi bạn,</h2>
+
+        <p class="letter-body">
+          Vậy là một mùa Giáng Sinh nữa lại đến rồi. Không khí cuối năm lúc nào cũng mang đến cảm giác thật đặc biệt, từ những con phố được trang hoàng lấp lánh đến những giai điệu Noel quen thuộc. Nhân dịp này, gửi bạn một vài lời chúc nhỏ nhé!
+        </p>
+
+        <p class="letter-body">
+          Chúc bạn luôn giữ được sự vui vẻ, nhiệt tình và nguồn năng lượng tích cực của mình. Mong rằng mỗi ngày đều có thật nhiều điều thú vị, những câu chuyện vui vẻ và những khoảnh khắc đáng nhớ. Dù đôi lúc có bận rộn hay gặp chút khó khăn thì cũng hãy luôn giữ tinh thần lạc quan nhé!
+        </p>
+
+        <figure class="polaroid polaroid-wide tilt-left">
+          <span class="tape"></span>
+          <div class="photo-frame photo-scene-1">
+            <img src="photos/1.webp" alt="Một đêm Giáng Sinh đầy ánh sáng" />
+          </div>
+          <figcaption>Một đêm Giáng Sinh thật lung linh.</figcaption>
+        </figure>
+
+        <p class="letter-body">
+          Giáng Sinh không chỉ là dịp để tận hưởng không khí lễ hội mà còn là khoảng thời gian để nghỉ ngơi, nhìn lại một năm đã qua và chuẩn bị cho những điều mới mẻ phía trước. Hy vọng bạn sẽ có những ngày cuối năm thật nhẹ nhàng, vui vẻ và tràn đầy tiếng cười.
+        </p>
+
+        <p class="letter-body italic-quote">
+          Mong cho mùa đông này mang đến thật nhiều ấm áp,<br />
+          những ngày bình yên và những niềm vui giản dị,<br />
+          để mỗi khoảnh khắc đều trở thành một kỷ niệm đẹp.
+        </p>
+
+        <p class="letter-body">
+          Những ngày trời lạnh nhớ giữ ấm, ăn uống đầy đủ và nghỉ ngơi hợp lý nha. Đừng để những công việc hay chuyện linh tinh làm mình quên mất việc chăm sóc bản thân. Hãy dành thời gian làm những điều mình thích và tận hưởng những khoảnh khắc thật thoải mái nhé!
+        </p>
+
+        <div class="polaroid-pair">
+          <figure class="polaroid polaroid-small tilt-right-sm">
+            <span class="tape"></span>
+            <div class="photo-frame photo-scene-2">
+              <img src="photos/2.webp" alt="Ấm áp đêm đông" />
+            </div>
+            <figcaption>Một chút lấp lánh</figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid-small tilt-left-sm">
+            <span class="tape"></span>
+            <div class="photo-frame photo-scene-3">
+              <img src="photos/3.webp" alt="Chút ngọt ngào" />
+            </div>
+            <figcaption>Một chút ấm áp</figcaption>
+          </figure>
+        </div>
+
+        <p class="letter-body">
+          Chúc bạn một mùa Giáng Sinh an lành, ấm áp bên gia đình và những người thân yêu. mọi dự định đều thuận lợi, công việc và học tập suôn sẻ, luôn gặp được những điều tốt đẹp trong cuộc sống.
+        </p>
+
+        <p class="letter-body">
+          Mong rằng những điều vui vẻ sẽ luôn đồng hành cùng bạn, hôm nay cũng vui, ngày mai cũng vui và những ngày sau nữa cũng vậy!
+        </p>
+
+        <p class="letter-closing-merry">Merry Christmas ♡</p>
+
+        <footer class="letter-sign">
+          <p class="sign-label">Thân mến,</p>
+          <p class="sign-name">Một người bạn</p>
+        </footer>
+
+        <div class="wax-stamp-center">
+          <button type="button" id="waxStamp" class="wax-stamp" title="Chạm để thắp sáng ngôi sao" aria-label="Chạm để thắp sáng ngôi sao">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.500 14.5L3 12L9.500 9.5Z"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <div class="after-letter">
+        <p class="after-quote">A little moment, a little magic.</p>
+        <p class="after-brand">Christmas 2026</p>
+        <button id="replayMagicBtn" class="replay-magic-btn">↻ Xem lại phép màu</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
