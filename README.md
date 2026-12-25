@@ -37,4 +37,4 @@ Khi di chuột vào từng ảnh, khung Polaroid sẽ tự động xoay thẳng 
 
 ## Screenshots
 
-* **Màn hình chính:** <img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/b6a79166-ed2b-43e2-aaab-33d76e3d3b3b" />
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/b6a79166-ed2b-43e2-aaab-33d76e3d3b3b" />
